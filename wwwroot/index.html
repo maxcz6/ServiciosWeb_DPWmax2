@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de API - Semana 09</title>
+  <style>body{font-family:Segoe UI,Arial;max-width:800px;margin:20px} input{margin-right:8px} input[type=number], input[type=text], input { width:200px; padding:6px; } button{padding:6px 10px} pre{background:#f6f6f6;padding:10px}</style>
+</head>
+<body>
+  <h1>Prueba de API - Semana 09</h1>
+
+  <section>
+    <h2>1. Clasificar Edad</h2>
+    <input id="edad" type="number" placeholder="Edad" />
+    <button id="btnClasificar">Enviar</button>
+  </section>
+
+  <section>
+    <h2>2. Validar Acceso</h2>
+    <input id="usuario" placeholder="Usuario" />
+    <input id="clave" placeholder="Clave" />
+    <button id="btnValidar">Validar</button>
+  </section>
+
+  <section>
+    <h2>3. Calcular Descuento</h2>
+    <input id="tipo" placeholder="Tipo (vip, promo, otro)" />
+    <input id="monto" type="number" step="0.01" placeholder="Monto" />
+    <button id="btnCalcular">Calcular</button>
+  </section>
+
+  <section>
+    <h2>4. Día de la Semana</h2>
+    <input id="numero" type="number" placeholder="Número (1-7)" />
+    <button id="btnDiaSemana">Consultar</button>
+  </section>
+
+  <h3>Resultado:</h3>
+  <pre id="resultado">Esperando acción...</pre>
+
+  <script>
+    // @ts-nocheck
+    (function(){
+      const baseUrl = window.location.origin;
+
+      function renderResponse(data){
+        const out = document.getElementById('resultado');
+        if(!out) return;
+        if(Array.isArray(data?.datos) && data.datos.length>0){
+          const items = data.datos.map(function(x){ return (typeof x === 'object')? JSON.stringify(x): String(x); }).join(', ');
+          out.innerText = data.resultado + ': ' + items;
+        } else {
+          out.innerText = data.resultado || JSON.stringify(data);
+        }
+      }
+
+      async function clasificarEdad(){
+        const e = document.getElementById('edad');
+        const edad = e ? e.value : '';
+        const res = await fetch(baseUrl + '/api/condicionales/clasificar-edad/' + encodeURIComponent(edad));
+        const data = await res.json();
+        renderResponse(data);
+      }
+
+      async function validarAcceso(){
+        const u = document.getElementById('usuario');
+        const p = document.getElementById('clave');
+        const usuario = u ? u.value : '';
+        const clave = p ? p.value : '';
+        const res = await fetch(baseUrl + '/api/condicionales/validar-acceso/' + encodeURIComponent(usuario) + '/' + encodeURIComponent(clave));
+        const data = await res.json();
+        renderResponse(data);
+      }
+
+      async function calcularDescuento(){
+        const t = document.getElementById('tipo');
+        const m = document.getElementById('monto');
+        const tipo = t ? t.value : '';
+        const monto = m ? m.value : '';
+        const res = await fetch(baseUrl + '/api/condicionales/calcular-descuento/' + encodeURIComponent(tipo) + '/' + encodeURIComponent(monto));
+        const data = await res.json();
+        renderResponse(data);
+      }
+
+      async function diaSemana(){
+        const n = document.getElementById('numero');
+        const numero = n ? n.value : '';
+        const res = await fetch(baseUrl + '/api/condicionales/dia-semana/' + encodeURIComponent(numero));
+        const data = await res.json();
+        renderResponse(data);
+      }
+
+      // Exponer para los atributos onclick existentes
+      // Registrar listeners para botones
+      const btnC = document.getElementById('btnClasificar');
+      if(btnC) btnC.addEventListener('click', clasificarEdad);
+      const btnV = document.getElementById('btnValidar');
+      if(btnV) btnV.addEventListener('click', validarAcceso);
+      const btnCal = document.getElementById('btnCalcular');
+      if(btnCal) btnCal.addEventListener('click', calcularDescuento);
+      const btnD = document.getElementById('btnDiaSemana');
+      if(btnD) btnD.addEventListener('click', diaSemana);
+    })();
+  </script>
+</body>
+</html>

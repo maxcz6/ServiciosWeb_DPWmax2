@@ -1,0 +1,187 @@
+[
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "Factorial",
+    "RelativePath": "api/Bucles/factorial/{n}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "n",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "Fibonacci",
+    "RelativePath": "api/Bucles/fibonacci/{terms}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "terms",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "ListaProductos",
+    "RelativePath": "api/Bucles/lista-productos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "NumerosPares",
+    "RelativePath": "api/Bucles/numeros-pares/{max}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "max",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "SumarNumeros",
+    "RelativePath": "api/Bucles/sumar-numeros/{n}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "n",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "TablaMultiplicar",
+    "RelativePath": "api/Bucles/tabla-multiplicar/{n}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "n",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.BuclesController",
+    "Method": "ValidarAcceso",
+    "RelativePath": "api/Bucles/validar-acceso/{usuario}/{clave}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usuario",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "clave",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.CondicionalesController",
+    "Method": "CalcularDescuento",
+    "RelativePath": "api/Condicionales/calcular-descuento/{tipo}/{monto}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tipo",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "monto",
+        "Type": "System.Double",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.CondicionalesController",
+    "Method": "ClasificarEdad",
+    "RelativePath": "api/Condicionales/clasificar-edad/{edad}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "edad",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.CondicionalesController",
+    "Method": "DiaSemana",
+    "RelativePath": "api/Condicionales/dia-semana/{numero}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "numero",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ServiciosWeb.S09.Controllers.CondicionalesController",
+    "Method": "ValidarAcceso",
+    "RelativePath": "api/Condicionales/validar-acceso/{usuario}/{clave}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "usuario",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "clave",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

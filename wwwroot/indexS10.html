@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estructuras repetitivas - Semana 10</title>
+  <style>
+    body{font-family:Segoe UI,Arial;margin:20px;max-width:800px}
+    section{border-top:1px solid #ddd;padding:12px 0}
+    input{margin-right:8px}
+    input[type=number], input[type=text], input { width:200px; padding:6px; }
+    button{padding:6px 10px}
+    pre{background:#f6f6f6;padding:10px}
+  </style>
+</head>
+<body>
+  <h1>Estructuras repetitivas - Semana 10</h1>
+
+  <section>
+    <h2>1. Tabla de multiplicar</h2>
+    <input id="tablaN" type="number" placeholder="Número" />
+    <button id="btnTabla">Calcular</button>
+  </section>
+
+  <section>
+    <h2>2. Sumar números del 1 al N</h2>
+    <input id="sumaN" type="number" placeholder="N" />
+    <button id="btnSumar">Sumar</button>
+  </section>
+
+  <section>
+    <h2>3. Números pares</h2>
+    <input id="paresMax" type="number" placeholder="Máximo" />
+    <button id="btnPares">Mostrar</button>
+  </section>
+
+  <section>
+    <h2>4. Factorial</h2>
+    <input id="factN" type="number" placeholder="N" />
+    <button id="btnFactorial">Calcular</button>
+  </section>
+
+  <section>
+    <h2>5. Validar acceso</h2>
+    <input id="userV" placeholder="Usuario" />
+    <input id="passV" placeholder="Clave" />
+    <button id="btnValidarV">Validar</button>
+  </section>
+
+  <section>
+    <h2>6. Lista de productos</h2>
+    <button id="btnLista">Listar</button>
+  </section>
+
+  <section>
+    <h2>7. Serie Fibonacci</h2>
+    <input id="fibN" type="number" placeholder="Términos" />
+    <button id="btnFibo">Generar</button>
+  </section>
+
+  <h3>Resultado:</h3>
+  <pre id="resultado">Esperando acción...</pre>
+
+  <script>
+    // @ts-nocheck
+    /** @type {any} */
+    (function(){
+      const base = window.location.origin;
+      /** @param {string} path */
+      async function callApi(path){
+        const res = await fetch(base + path);
+        return res.json();
+      }
+
+      function renderResponse(data){
+        const out = document.getElementById('resultado');
+        if(!out) return;
+        if(Array.isArray(data?.datos) && data.datos.length>0){
+          const items = data.datos.map(function(x){ return (typeof x === 'object')? JSON.stringify(x): String(x); }).join(', ');
+          out.innerText = data.resultado + ': ' + items;
+        } else {
+          out.innerText = data.resultado || JSON.stringify(data);
+        }
+      }
+
+      async function tablaMultiplicar(){
+        const el = document.getElementById('tablaN');
+        const n = el && el.value || '';
+        const data = await callApi('/api/bucles/tabla-multiplicar/' + encodeURIComponent(n));
+        // tabla devuelve datos como array de líneas; mostrarlas en varias líneas
+        const out = document.getElementById('resultado');
+        if(out){
+          out.innerText = data.resultado + '\n' + ((data.datos||[]).join('\n'));
+        }
+      }
+
+      async function sumarNumeros(){
+        const el = document.getElementById('sumaN');
+        const n = el && el.value || '';
+        const data = await callApi('/api/bucles/sumar-numeros/' + encodeURIComponent(n));
+        renderResponse(data);
+      }
+
+      async function numerosPares(){
+        const el = document.getElementById('paresMax');
+        const max = el && el.value || '';
+        const data = await callApi('/api/bucles/numeros-pares/' + encodeURIComponent(max));
+        renderResponse(data);
+      }
+
+      async function factorial(){
+        const el = document.getElementById('factN');
+        const n = el && el.value || '';
+        const data = await callApi('/api/bucles/factorial/' + encodeURIComponent(n));
+        renderResponse(data);
+      }
+
+      async function validarAcceso(){
+        const eu = document.getElementById('userV');
+        const ep = document.getElementById('passV');
+        const u = eu && eu.value || '';
+        const p = ep && ep.value || '';
+        const data = await callApi('/api/bucles/validar-acceso/' + encodeURIComponent(u) + '/' + encodeURIComponent(p));
+        renderResponse(data);
+      }
+
+      async function listaProductos(){
+        const data = await callApi('/api/bucles/lista-productos');
+        const items = (data.datos || []).map(function(x){ return x.nombre || JSON.stringify(x); }).join('\n');
+        const out = document.getElementById('resultado');
+        if(out) out.innerText = data.resultado + '\n' + items;
+      }
+
+      async function fibonacci(){
+        const el = document.getElementById('fibN');
+        const n = el && el.value || '';
+        const data = await callApi('/api/bucles/fibonacci/' + encodeURIComponent(n));
+        const out = document.getElementById('resultado');
+        const items = (data.datos || []).map(function(x){ return (typeof x === 'object') ? JSON.stringify(x) : String(x); }).join(', ');
+        if(out) out.innerText = data.resultado + ': ' + items;
+      }
+
+      window.tablaMultiplicar = tablaMultiplicar;
+      window.sumarNumeros = sumarNumeros;
+      window.numerosPares = numerosPares;
+      window.factorial = factorial;
+      window.validarAcceso = validarAcceso;
+      window.listaProductos = listaProductos;
+      window.fibonacci = fibonacci;
+      // Registrar listeners en botones
+      const bTabla = document.getElementById('btnTabla'); if(bTabla) bTabla.addEventListener('click', tablaMultiplicar);
+      const bSum = document.getElementById('btnSumar'); if(bSum) bSum.addEventListener('click', sumarNumeros);
+      const bPares = document.getElementById('btnPares'); if(bPares) bPares.addEventListener('click', numerosPares);
+      const bFact = document.getElementById('btnFactorial'); if(bFact) bFact.addEventListener('click', factorial);
+      const bVal = document.getElementById('btnValidarV'); if(bVal) bVal.addEventListener('click', validarAcceso);
+      const bLista = document.getElementById('btnLista'); if(bLista) bLista.addEventListener('click', listaProductos);
+      const bFibo = document.getElementById('btnFibo'); if(bFibo) bFibo.addEventListener('click', fibonacci);
+    })();
+  </script>
+</body>
+</html>
